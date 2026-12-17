@@ -159,6 +159,17 @@ def render_sets(dataset : ModelParams, iteration : int, pipeline : PipelineParam
 
             path = os.path.join(dataset.model_path, "mesh")
             os.makedirs(path, exist_ok=True)
+
+            point_cloud = volume.extract_point_cloud()
+            point_cloud_path = os.path.join(path, "tsdf_fusion_point_cloud.ply")
+            if not point_cloud.has_points():
+                raise RuntimeError(
+                    "TSDF fusion produced an empty point cloud. Check the input cameras, "
+                    "depth range, and voxel size."
+                )
+            if not o3d.io.write_point_cloud(point_cloud_path, point_cloud):
+                raise RuntimeError(f"Failed to write point cloud to {point_cloud_path}")
+            print(f"Point cloud saved to {point_cloud_path}")
             
             o3d.io.write_triangle_mesh(os.path.join(path, "tsdf_fusion.ply"), mesh, 
                                        write_triangle_uvs=True, write_vertex_colors=True, write_vertex_normals=True)
