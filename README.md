@@ -132,9 +132,14 @@ python train.py -s data_path -m out_path --max_abs_split_points 0 --opacity_cull
 - Adjust max_depth and voxel_size based on the dataset;
 - --use_depth_filter: Enable depth filtering to remove potentially inaccurate depth points using single-view and multi-view techniques. For scenes with floating points or insufficient viewpoints, it is recommended to turn this on.
 ```shell
-# Rendering and Extract Mesh
+# Rendering, Extract Point Cloud and Mesh
 python render.py -m out_path --max_depth 10.0 --voxel_size 0.01
 ```
+
+The multi-view depth maps are fused into a colored point cloud at
+`out_path/mesh/tsdf_fusion_point_cloud.ply`. The same run also exports the
+TSDF mesh as `out_path/mesh/tsdf_fusion.ply` and its post-processed version as
+`out_path/mesh/tsdf_fusion_post.ply`.
 
 ## Acknowledgements
 This project is built upon [3DGS](https://github.com/graphdeco-inria/gaussian-splatting). Densify is based on [AbsGau](https://ty424.github.io/AbsGS.github.io/) and [GOF](https://github.com/autonomousvision/gaussian-opacity-fields?tab=readme-ov-file). DTU and Tanks and Temples dataset preprocess are based on [Neuralangelo scripts](https://github.com/NVlabs/neuralangelo/blob/main/DATA_PROCESSING.md). Evaluation scripts for DTU and Tanks and Temples dataset are based on [DTUeval-python](https://github.com/jzhangbs/DTUeval-python) and [TanksAndTemples](https://github.com/isl-org/TanksAndTemples/tree/master/python_toolbox/evaluation) respectively. We thank all the authors for their great work and repos. 
